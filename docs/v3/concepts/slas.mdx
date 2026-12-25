@@ -40,6 +40,8 @@ deployments:
 
 <Accordion title="Defining SLAs using a .deploy method">
 ```python .deploy SLA
+    from datetime import timedelta
+
     from prefect import flow
     from prefect._experimental.sla.objects import TimeToCompletionSla, LatenessSla, FrequencySla
 
@@ -48,7 +50,7 @@ deployments:
         pass
 
     flow.from_source(
-        source=source,
+        source="https://github.com/org/repo.git",
         entrypoint="my_file.py:my_flow",
     ).deploy(
         name="my-deployment",
